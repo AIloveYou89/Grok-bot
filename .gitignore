@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.pid
+*.png
+*.gif
+*.mp4
+*.jpg
+node_modules/
+*.jsonl

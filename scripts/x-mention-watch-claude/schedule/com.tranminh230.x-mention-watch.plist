@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!--
+  Mac launchd example. Do not put X_BEARER_TOKEN in this file.
+  The wrapper script reads ~/.x-watch/env instead.
+
+  Setup (replace YOUR_HOME, e.g. /Users/minh):
+    1. Copy this file to ~/Library/LaunchAgents/com.tranminh230.x-mention-watch.plist
+    2. Edit ProgramArguments to the real path of schedule/run-watch.sh
+    3. chmod +x schedule/run-watch.sh
+    4. launchctl unload ~/Library/LaunchAgents/com.tranminh230.x-mention-watch.plist 2>/dev/null; true
+    5. launchctl load ~/Library/LaunchAgents/com.tranminh230.x-mention-watch.plist
+
+  Hours match the Grok routine: every 2 hours, 08:00-22:00, in the Mac's
+  local zone. Set the Mac time zone to Asia/Saigon. The script also
+  enforces 08:00-22:00 Asia/Saigon with --window.
+-->
+<dict>
+  <key>Label</key>
+  <string>com.tranminh230.x-mention-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>YOUR_HOME/claude-x-watch/schedule/run-watch.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>8</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>14</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>20</integer><key>Minute</key><integer>0</integer></dict>
+    <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>0</integer></dict>
+  </array>
+  <key>StandardOutPath</key>
+  <string>YOUR_HOME/.x-watch/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>YOUR_HOME/.x-watch/launchd.err.log</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
