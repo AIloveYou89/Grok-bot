@@ -1,6 +1,6 @@
 # grok-bot — cách Tiểu Yêu điều phối đội bot của anh Minh
 
-Repo **private**, gom mã nguồn trên máy box và mô tả cách bot điều phối **Tiểu Yêu** (tên cũ: *Tiểu Mỹ*) vận hành đội Grok Bot của anh Minh: điều phối, nhắn tin, giao việc, tạo bot mới, scrape job, scrape news, workflow X và routine/nhắc việc.
+Repo gom mã nguồn trên máy box và mô tả cách bot điều phối **Tiểu Yêu** (tên cũ: *Tiểu Mỹ*) vận hành đội Grok Bot của anh Minh: điều phối, nhắn tin, giao việc, tạo bot mới, scrape job, scrape news, workflow X và routine/nhắc việc.
 
 > Snapshot ngày 16/12/2026. Secrets, id chat/user, webhook URL đã được thay bằng tên biến hoặc placeholder (xem [docs/secrets-and-exclusions.md](docs/secrets-and-exclusions.md)).
 
@@ -58,6 +58,7 @@ flowchart LR
 
 | Đường dẫn | Nội dung |
 |---|---|
+| `docs/memory-and-tasks.md` | Quản trị bộ nhớ (4 loại memory, vault) và theo dõi công việc |
 | [docs/orchestration.md](docs/orchestration.md) | Vai trò orchestrator, danh sách bot, luật handoff, khi nào hỏi anh Minh |
 | [docs/messaging.md](docs/messaging.md) | Slack app, Telegram bridge + Cloudflare relay, agent-to-agent, Claude inbox webhook |
 | [docs/delegation.md](docs/delegation.md) | Giao việc cho bot chuyên trách, cho Claude Code qua Orca, cho JarvisW |
